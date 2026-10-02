@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOAIR — Cleaner Air. Greener Tomorrow.</title>
+    <meta name="description" content="An intelligent monitoring and analytics platform for scalable moss-and-algae biological air filtration systems.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mode-grid">
+
+    <!-- TOP PRESENTATION BAR / VIEW CONTROLLER -->
+    <header class="top-nav-bar">
+        <div class="top-nav-left">
+            <div class="brand-pill">
+                <span class="brand-icon">🌿</span>
+                <span class="brand-title">BIOAIR</span>
+                <span class="brand-tag">ENVIRONMENTAL TECH PLATFORM</span>
+            </div>
+        </div>
+        <div class="view-switcher">
+            <button id="btn-view-grid" class="view-btn active" title="View all 6 screens side-by-side as shown in design mockup">
+                <span class="btn-icon">🗂</span> Multi-Screen Overview
+            </button>
+            <button id="btn-view-interactive" class="view-btn" title="Switch to Fullscreen Single-Screen Interactive Dashboard">
+                <span class="btn-icon">🖥</span> Interactive Full App
+            </button>
+        </div>
+        <div class="top-nav-right">
+            <div class="status-chip"><span class="pulse-dot"></span> All 6 Biofilters Connected</div>
+            <div class="time-chip" id="top-time-chip">26 Sep 2025 · 10:42 AM</div>
+        </div>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- VIEW A: MULTI-SCREEN OVERVIEW (MATCHES USER'S EXACT IMAGE) -->
+    <!-- ========================================================== -->
+    <div id="grid-view-container" class="grid-overview-wrapper">
+        
+        <!-- ROW 1: MAIN DASHBOARD (FULL WIDTH) -->
+        <section class="overview-panel row-1-panel" id="panel-dashboard-preview" data-screen-target="dashboard">
+            <div class="screen-card-shell">
+                <!-- Embedded Sidebar Mockup -->
+                <aside class="mini-sidebar">
+                    <div class="mini-logo">
+                        <div class="logo-leaf-circle">🌿</div>
+                        <div class="logo-texts">
+                            <h3>BIOAIR</h3>
+                            <p>Cleaner Air. Greener Tomorrow.</p>
+                        </div>
+                    </div>
+                    <nav class="mini-nav">
+                        <div class="nav-item active"><span class="nav-ic">🏠</span> Dashboard <span class="nav-arr">›</span></div>
+                        <div class="nav-item" onclick="openScreen('live-data')"><span class="nav-ic">✦</span> Live Data</div>
+                        <div class="nav-item" onclick="openScreen('map')"><span class="nav-ic">📍</span> Map</div>
+                        <div class="nav-item" onclick="openScreen('analytics')"><span class="nav-ic">📊</span> Analytics</div>
+                        <div class="nav-item" onclick="openScreen('unit-details')"><span class="nav-ic">⚙</span> Units</div>
+                        <div class="nav-item" onclick="openScreen('alerts')"><span class="nav-ic">⚠</span> Alerts <span class="badge-red">1</span></div>
+                        <div class="nav-item" onclick="openScreen('settings')"><span class="nav-ic">⚙</span> Settings</div>
+                    </nav>
+                    <div class="mini-sidebar-botanical">
+                        <div class="moss-spores"></div>
+                        <p class="botanical-tagline"><strong>Biological filters</strong><br><em>for a healthier planet.</em></p>
+                    </div>
+                </aside>
+
+                <!-- Embedded Dashboard Content -->
+                <div class="mini-dashboard-body">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Good Morning, Team 🌿</h2>
+                            <p class="sub">Here's how your biofilter network is performing today.</p>
+                        </div>
+                        <div class="header-status">
+                            <span class="clock-label">26 Sep 2025 | 10:42 AM</span>
+                            <span class="live-pill"><span class="pulse-dot"></span> Live Data</span>
+                            <div class="avatar-circle"></div>
+                        </div>
+                    </div>
+
+                    <!-- 4 KPI Cards -->
+                    <div class="kpi-row">
+                        <!-- KPI 1 -->
+                        <div class="kpi-box">
+                            <div class="kpi-top">
+                                <span class="kpi-icon-badge dark-cyan">☁️</span>
+                                <span class="kpi-label">Average AQI (City)</span>
+                            </div>
+                            <div class="kpi-num">168</div>
+                            <div class="kpi-sub delta-red">
+                                <strong>▲ 12%</strong> <span class="kpi-sub-text">(vs. yesterday)</span>
+                            </div>
+                        </div>
+                        <!-- KPI 2 -->
+                        <div class="kpi-box">
+                            <div class="kpi-top">
+                                <span class="kpi-icon-badge dark-green">🌿</span>
+                                <span class="kpi-label">After Filtration (Avg.)</span>
+                            </div>
+                            <div class="kpi-num">112</div>
+                            <div class="kpi-sub delta-green">
+                                <strong>▼ 34%</strong> <span class="kpi-sub-text">(improvement)</span>
+                            </div>
+                        </div>
+                        <!-- KPI 3 -->
+                        <div class="kpi-box">
+                            <div class="kpi-top">
+                                <span class="kpi-icon-badge dark-amber">🏢</span>
+                                <span class="kpi-label">Active Biofilter Units</span>
+                            </div>
+                            <div class="kpi-num">5 <span class="dim-slash">/ 6</span></div>
+                            <div class="kpi-sub delta-amber">
+                                <strong>1 unit needs attention</strong>
+                            </div>
+                        </div>
+                        <!-- KPI 4 -->
+                        <div class="kpi-box">
+                            <div class="kpi-top">
+                                <span class="kpi-icon-badge dark-emerald">🍃</span>
+                                <span class="kpi-label">Total CO₂ Absorbed (Est.)</span>
+                            </div>
+                            <div class="kpi-num">18.6 <span class="num-unit">kg</span></div>
+                            <div class="kpi-sub delta-muted">
+                                <span>(today)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Dashboard Bottom Row -->
+                    <div class="dash-bottom-grid">
+                        <!-- Chart: Air Quality Comparison -->
+                        <div class="glass-card chart-glass-card">
+                            <div class="card-title-row">
+                                <h3>Air Quality Comparison</h3>
+                                <div class="chart-legend-box">
+                                    <span class="legend-item"><span class="dot-red"></span> Before Filtration</span>
+                                    <span class="legend-item"><span class="dot-green"></span> After Filtration</span>
+                                </div>
+                            </div>
+                            <div class="chart-canvas-wrap">
+                                <canvas id="chart-grid-aqi"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Card: Biofilter Health -->
+                        <div class="glass-card health-glass-card">
+                            <div class="card-title-row">
+                                <h3>Biofilter Health</h3>
+                            </div>
+                            <div class="health-content-split">
+                                <div class="health-ring-col">
+                                    <div class="ring-circle-outer">
+                                        <svg class="ring-svg" viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="42" class="ring-track"></circle>
+                                            <circle cx="50" cy="50" r="42" class="ring-progress ring-green" style="stroke-dasharray: 264; stroke-dashoffset: 40;"></circle>
+                                        </svg>
+                                        <div class="ring-center-content">
+                                            <span class="ring-icon">🌿</span>
+                                            <span class="ring-caption">Healthy</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="health-specs-col">
+                                    <div class="spec-row">
+                                        <span class="spec-icon">🌿</span> Moss Condition — <span class="val-emerald">Healthy</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-icon">♨</span> Water Level — <span class="val-light">68%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-icon">💧</span> Humidity — <span class="val-light">72%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-icon">🌡</span> Temperature — <span class="val-light">26.4°C</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-icon">◉</span> Algae Status — <span class="val-emerald">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-bottom-foliage"></div>
+                        </div>
+
+                        <!-- Card: Before vs After -->
+                        <div class="glass-card comparison-glass-card">
+                            <div class="card-title-row">
+                                <h3>Before vs After</h3>
+                            </div>
+                            <div class="dual-gauges-row">
+                                <div class="gauge-container">
+                                    <div class="gauge-ring ring-red-glow">
+                                        <span class="gauge-number">184</span>
+                                    </div>
+                                    <div class="gauge-text-label">
+                                        <strong>AQI</strong><br><span>Before</span>
+                                    </div>
+                                </div>
+                                <div class="gauge-container">
+                                    <div class="gauge-ring ring-green-glow">
+                                        <span class="gauge-number">121</span>
+                                    </div>
+                                    <div class="gauge-text-label">
+                                        <strong>AQI</strong><br><span>After</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="improvement-pill-badge">
+                                <strong>34.2%</strong> Improvement in Air Quality
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 2: DEPLOYMENT MAP (LEFT) + UNIT 03 HEBBAL (RIGHT) -->
+        <div class="overview-row-split-2">
+            
+            <!-- PANEL 2: DEPLOYMENT MAP -->
+            <section class="overview-panel panel-map" id="panel-map-preview" onclick="openScreen('map')">
+                <div class="screen-card-shell mini-sidebar-integrated">
+                    <aside class="compact-sidebar">
+                        <div class="compact-logo">🌿</div>
+                        <div class="compact-nav">
+                            <span class="c-item" onclick="openScreen('dashboard'); event.stopPropagation();">🏠</span>
+                            <span class="c-item" onclick="openScreen('live-data'); event.stopPropagation();">✦</span>
+                            <span class="c-item active">📍</span>
+                            <span class="c-item" onclick="openScreen('analytics'); event.stopPropagation();">📊</span>
+                            <span class="c-item" onclick="openScreen('unit-details'); event.stopPropagation();">⚙</span>
+                            <span class="c-item" onclick="openScreen('alerts'); event.stopPropagation();">⚠</span>
+                        </div>
+                        <div class="compact-moss"></div>
+                    </aside>
+
+                    <div class="screen-body-wrap">
+                        <div class="screen-top-header">
+                            <div class="title-with-search">
+                                <h2>Deployment Map</h2>
+                                <div class="search-box-pill">
+                                    <span class="search-icon">🔍</span>
+                                    <input type="text" placeholder="Search location..." readonly>
+                                </div>
+                            </div>
+                            <div class="map-legend-pills">
+                                <span class="leg-pill green-pill">● Healthy</span>
+                                <span class="leg-pill yellow-pill">● Moderate</span>
+                                <span class="leg-pill red-pill">● Attention</span>
+                            </div>
+                        </div>
+
+                        <div class="map-screen-split">
+                            <!-- Visual Dark Map -->
+                            <div class="map-viewport">
+                                <div class="map-image-layer" style="background-image: url('assets/bengaluru_dark_map.jpg');"></div>
+                                <div class="map-overlay-grid"></div>
+                                <div class="city-name-label">Bengaluru</div>
+                                
+                                <!-- Pins -->
+                                <div class="pin pin-healthy" style="top: 25%; left: 42%;" title="HSR Layout"></div>
+                                <div class="pin pin-healthy" style="top: 38%; left: 52%;" title="Indiranagar"></div>
+                                <div class="pin pin-healthy" style="top: 52%; left: 75%;" title="Marathahalli"></div>
+                                <div class="pin pin-healthy" style="top: 72%; left: 60%;" title="Electronic City"></div>
+                                <div class="pin pin-warning" style="top: 65%; left: 38%;" title="JP Nagar"></div>
+                                <div class="pin pin-healthy" style="top: 55%; left: 32%;" title="Jayanagar"></div>
+
+                                <!-- Hebbal Selected Marker & Popup -->
+                                <div class="pin pin-attention pin-selected" style="top: 36%; left: 34%;">
+                                    <div class="pin-halo"></div>
+                                    <div class="interactive-popup">
+                                        <div class="pop-header">
+                                            <span class="pop-unit">Unit 03</span>
+                                            <span class="pop-city">Hebbal</span>
+                                        </div>
+                                        <div class="pop-aqi">AQI: <strong>178</strong></div>
+                                        <div class="pop-warn">Needs watering soon</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right List of Units -->
+                            <div class="map-units-column">
+                                <div class="unit-col-title">Biofilter Units</div>
+                                <div class="unit-tile">
+                                    <div class="tile-info">
+                                        <h4>Unit 01 — HSR Layout</h4>
+                                        <p>AQI 112</p>
+                                    </div>
+                                    <span class="tile-status dot-green"></span>
+                                </div>
+                                <div class="unit-tile">
+                                    <div class="tile-info">
+                                        <h4>Unit 02 — Indiranagar</h4>
+                                        <p>AQI 128</p>
+                                    </div>
+                                    <span class="tile-status dot-green"></span>
+                                </div>
+                                <div class="unit-tile active-tile">
+                                    <div class="tile-info">
+                                        <h4>Unit 03 — Hebbal</h4>
+                                        <p class="text-amber">AQI 178 · Attention</p>
+                                    </div>
+                                    <span class="tile-status dot-yellow"></span>
+                                </div>
+                                <div class="unit-tile">
+                                    <div class="tile-info">
+                                        <h4>Unit 04 — Marathahalli</h4>
+                                        <p>AQI 104</p>
+                                    </div>
+                                    <span class="tile-status dot-green"></span>
+                                </div>
+                                <div class="unit-tile">
+                                    <div class="tile-info">
+                                        <h4>Unit 05 — Electronic City</h4>
+                                        <p>AQI 101</p>
+                                    </div>
+                                    <span class="tile-status dot-green"></span>
+                                </div>
+                                <div class="unit-tile">
+                                    <div class="tile-info">
+                                        <h4>Unit 06 — JP Nagar</h4>
+                                        <p>AQI 156</p>
+                                    </div>
+                                    <span class="tile-status dot-yellow"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 3: UNIT 03 — HEBBAL -->
+            <section class="overview-panel panel-unit" id="panel-unit-preview" onclick="openScreen('unit-details')">
+                <div class="screen-card-shell mini-sidebar-integrated">
+                    <aside class="compact-sidebar">
+                        <div class="compact-logo">🌿</div>
+                        <div class="compact-nav">
+                            <span class="c-item" onclick="openScreen('dashboard'); event.stopPropagation();">🏠</span>
+                            <span class="c-item" onclick="openScreen('live-data'); event.stopPropagation();">✦</span>
+                            <span class="c-item" onclick="openScreen('map'); event.stopPropagation();">📍</span>
+                            <span class="c-item" onclick="openScreen('analytics'); event.stopPropagation();">📊</span>
+                            <span class="c-item active">⚙</span>
+                            <span class="c-item" onclick="openScreen('alerts'); event.stopPropagation();">⚠</span>
+                        </div>
+                        <div class="compact-moss"></div>
+                    </aside>
+
+                    <div class="screen-body-wrap">
+                        <div class="screen-top-header">
+                            <div class="unit-title-head">
+                                <span class="back-arrow">←</span>
+                                <h2>Unit 03 — Hebbal</h2>
+                            </div>
+                            <span class="pill-badge-attention">🟡 Attention</span>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="unit-tabs-row">
+                            <span class="u-tab active">Overview</span>
+                            <span class="u-tab">Sensor Data</span>
+                            <span class="u-tab">Moss & Algae</span>
+                            <span class="u-tab">History</span>
+                        </div>
+
+                        <div class="unit-details-grid">
+                            <!-- Left: Installation Photo -->
+                            <div class="unit-photo-card">
+                                <img src="assets/vertical_biofilter.jpg" alt="Unit 03 Vertical Biofilter" class="biofilter-thumb">
+                            </div>
+
+                            <!-- Right: Sensor Telemetry & Actions -->
+                            <div class="unit-telemetry-col">
+                                <div class="section-subhead">Live Sensor Readings</div>
+                                <div class="telemetry-readings-grid">
+                                    <div class="tele-item">
+                                        <span class="t-label">AQI (Before)</span>
+                                        <span class="t-val text-red">178</span>
+                                    </div>
+                                    <div class="tele-item">
+                                        <span class="t-label">AQI (After)</span>
+                                        <span class="t-val text-emerald">124</span>
+                                    </div>
+                                    <div class="tele-item">
+                                        <span class="t-label">Temperature</span>
+                                        <span class="t-val">26.8°C</span>
+                                    </div>
+                                    <div class="tele-item">
+                                        <span class="t-label">Humidity</span>
+                                        <span class="t-val">68%</span>
+                                    </div>
+                                    <div class="tele-item span-2 warning-card-border">
+                                        <span class="t-label">Water Level</span>
+                                        <span class="t-val text-amber">52%</span>
+                                    </div>
+                                </div>
+
+                                <div class="section-subhead mt-3">Moss & Algae Status</div>
+                                <div class="moss-status-card">
+                                    <div class="moss-status-top">
+                                        <span>🌿 <strong>Healthy</strong></span>
+                                        <span class="moss-pct">78%</span>
+                                    </div>
+                                    <div class="moss-prog-bar">
+                                        <div class="moss-prog-fill" style="width: 78%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="action-alert-box mt-3">
+                                    <div class="action-icon">💡</div>
+                                    <div class="action-text">
+                                        <div class="action-title">Recommended Action</div>
+                                        <p>Water level is below optimal range. Consider misting within 4 hours.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ROW 3: ANALYTICS (LEFT) + ALERTS (CENTER) + MOBILE VIEW (RIGHT) -->
+        <div class="overview-row-split-3">
+            
+            <!-- PANEL 4: ANALYTICS -->
+            <section class="overview-panel panel-analytics" id="panel-analytics-preview" onclick="openScreen('analytics')">
+                <div class="screen-card-shell mini-sidebar-integrated">
+                    <aside class="compact-sidebar">
+                        <div class="compact-logo">🌿</div>
+                        <div class="compact-nav">
+                            <span class="c-item" onclick="openScreen('dashboard'); event.stopPropagation();">🏠</span>
+                            <span class="c-item" onclick="openScreen('live-data'); event.stopPropagation();">✦</span>
+                            <span class="c-item" onclick="openScreen('map'); event.stopPropagation();">📍</span>
+                            <span class="c-item active">📊</span>
+                            <span class="c-item" onclick="openScreen('unit-details'); event.stopPropagation();">⚙</span>
+                            <span class="c-item" onclick="openScreen('alerts'); event.stopPropagation();">⚠</span>
+                        </div>
+                        <div class="compact-moss"></div>
+                    </aside>
+
+                    <div class="screen-body-wrap">
+                        <div class="screen-top-header">
+                            <h2>Analytics</h2>
+                            <div class="analytics-time-pills">
+                                <span class="t-filter active">7D</span>
+                                <span class="t-filter">30D</span>
+                                <span class="t-filter">3M</span>
+                                <span class="t-filter">1Y</span>
+                            </div>
+                        </div>
+
+                        <!-- 3 Mini Analytics Cards -->
+                        <div class="analytics-mini-row">
+                            <div class="a-mini-box">
+                                <div class="a-label">AQI Reduction</div>
+                                <div class="a-value text-emerald">34.2%</div>
+                                <div class="a-subtext">average improvement</div>
+                                <div class="sparkline-wrap">
+                                    <canvas id="chart-sparkline-aqi"></canvas>
+                                </div>
+                            </div>
+                            <div class="a-mini-box">
+                                <div class="a-label">Pollutants Captured (Est.)</div>
+                                <div class="a-value text-cyan">18.6 kg</div>
+                                <div class="a-subtext">CO₂ equivalent (today)</div>
+                                <div class="sparkline-wrap">
+                                    <canvas id="chart-sparkline-pollutants"></canvas>
+                                </div>
+                            </div>
+                            <div class="a-mini-box">
+                                <div class="a-label">Unit Performance</div>
+                                <div class="donut-analytic-wrap">
+                                    <div class="donut-chart-container">
+                                        <canvas id="chart-mini-donut"></canvas>
+                                        <span class="donut-middle-text">83%</span>
+                                    </div>
+                                    <div class="donut-legend">
+                                        <div><span class="d-dot green"></span> Healthy: 5</div>
+                                        <div><span class="d-dot amber"></span> Moderate: 1</div>
+                                        <div><span class="d-dot red"></span> Attention: 0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Efficiency Chart & Pollutant Bars -->
+                        <div class="analytics-charts-split">
+                            <div class="efficiency-col">
+                                <div class="chart-subtitle">Filter Efficiency Over Time</div>
+                                <div class="chart-box-sm">
+                                    <canvas id="chart-grid-efficiency"></canvas>
+                                </div>
+                            </div>
+                            <div class="pollutants-col">
+                                <div class="chart-subtitle">Pollutant Reduction</div>
+                                <div class="pollutant-bar-list">
+                                    <div class="p-bar-item">
+                                        <span class="p-name">PM2.5</span>
+                                        <div class="p-track"><div class="p-fill fill-emerald" style="width: 58%;"></div></div>
+                                        <span class="p-pct">58%</span>
+                                    </div>
+                                    <div class="p-bar-item">
+                                        <span class="p-name">PM10</span>
+                                        <div class="p-track"><div class="p-fill fill-emerald" style="width: 52%;"></div></div>
+                                        <span class="p-pct">52%</span>
+                                    </div>
+                                    <div class="p-bar-item">
+                                        <span class="p-name">NO₂</span>
+                                        <div class="p-track"><div class="p-fill fill-teal" style="width: 41%;"></div></div>
+                                        <span class="p-pct">41%</span>
+                                    </div>
+                                    <div class="p-bar-item">
+                                        <span class="p-name">SO₂</span>
+                                        <div class="p-track"><div class="p-fill fill-teal" style="width: 37%;"></div></div>
+                                        <span class="p-pct">37%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 5: ALERTS -->
+            <section class="overview-panel panel-alerts" id="panel-alerts-preview" onclick="openScreen('alerts')">
+                <div class="screen-card-shell mini-sidebar-integrated">
+                    <aside class="compact-sidebar">
+                        <div class="compact-logo">🌿</div>
+                        <div class="compact-nav">
+                            <span class="c-item" onclick="openScreen('dashboard'); event.stopPropagation();">🏠</span>
+                            <span class="c-item" onclick="openScreen('live-data'); event.stopPropagation();">✦</span>
+                            <span class="c-item" onclick="openScreen('map'); event.stopPropagation();">📍</span>
+                            <span class="c-item" onclick="openScreen('analytics'); event.stopPropagation();">📊</span>
+                            <span class="c-item" onclick="openScreen('unit-details'); event.stopPropagation();">⚙</span>
+                            <span class="c-item active">⚠</span>
+                        </div>
+                        <div class="compact-moss"></div>
+                    </aside>
+
+                    <div class="screen-body-wrap">
+                        <div class="screen-top-header">
+                            <h2>Alerts</h2>
+                            <span class="mark-read-link">Mark all as read</span>
+                        </div>
+
+                        <div class="alerts-vertical-feed">
+                            <div class="alert-feed-card alert-warning">
+                                <div class="alert-dot-badge amber-badge">🟡</div>
+                                <div class="alert-text-body">
+                                    <h4>Unit 03 — Hebbal</h4>
+                                    <p>Water level is low (52%)</p>
+                                    <span class="alert-time">26 Sep 2025 · 10:42 AM</span>
+                                </div>
+                            </div>
+                            <div class="alert-feed-card alert-warning">
+                                <div class="alert-dot-badge amber-badge">🟡</div>
+                                <div class="alert-text-body">
+                                    <h4>Unit 06 — JP Nagar</h4>
+                                    <p>Humidity approaching upper optimal range (85%)</p>
+                                    <span class="alert-time">26 Sep 2025 · 08:45 AM</span>
+                                </div>
+                            </div>
+                            <div class="alert-feed-card alert-critical">
+                                <div class="alert-dot-badge red-badge">🔴</div>
+                                <div class="alert-text-body">
+                                    <h4>Unit 05 — Electronic City</h4>
+                                    <p>AQI increase detected (from 98 to 142)</p>
+                                    <span class="alert-time">25 Sep 2025 · 02:20 PM</span>
+                                </div>
+                            </div>
+                            <div class="alert-feed-card alert-normal">
+                                <div class="alert-dot-badge green-badge">🟢</div>
+                                <div class="alert-text-body">
+                                    <h4>Unit 01 — HSR Layout</h4>
+                                    <p>All parameters normal</p>
+                                    <span class="alert-time">25 Sep 2025 · 11:37 AM</span>
+                                </div>
+                            </div>
+                            <div class="alert-feed-card alert-normal">
+                                <div class="alert-dot-badge green-badge">🟢</div>
+                                <div class="alert-text-body">
+                                    <h4>Unit 04 — Marathahalli</h4>
+                                    <p>Moss health improved to 86%</p>
+                                    <span class="alert-time">24 Sep 2025 · 09:12 AM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 6: MOBILE APP VIEW -->
+            <section class="overview-panel panel-mobile">
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen-content">
+                        <!-- Mobile Header -->
+                        <div class="m-top-bar">
+                            <div class="m-brand">
+                                <span class="m-logo">🌿</span>
+                                <strong>BIOAIR</strong>
+                            </div>
+                            <span class="m-menu-icon">☰</span>
+                        </div>
+
+                        <!-- Mobile Greeting -->
+                        <div class="m-greeting">
+                            <h3>Good Morning, Team 🌿</h3>
+                            <p>City Biofilter Overview</p>
+                        </div>
+
+                        <!-- Mobile Stacked KPI Cards -->
+                        <div class="m-kpi-stack">
+                            <div class="m-card">
+                                <div class="m-card-top">
+                                    <span>Average AQI</span>
+                                    <span class="m-delta text-red">▲ 12%</span>
+                                </div>
+                                <div class="m-card-val">168</div>
+                            </div>
+
+                            <div class="m-card">
+                                <div class="m-card-top">
+                                    <span>After Filtration</span>
+                                    <span class="m-delta text-emerald">▼ 34%</span>
+                                </div>
+                                <div class="m-card-val">112</div>
+                            </div>
+
+                            <div class="m-card">
+                                <div class="m-card-top">
+                                    <span>Active Units</span>
+                                    <span class="m-status-pill">5 / 6 Active</span>
+                                </div>
+                                <div class="m-card-val">83.3%</div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Chart Card -->
+                        <div class="m-card m-chart-card">
+                            <div class="m-chart-title">AQI Trends Today</div>
+                            <div class="m-canvas-wrap">
+                                <canvas id="chart-mobile-aqi"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Bottom Navigation -->
+                        <div class="m-bottom-nav">
+                            <span class="m-nav-btn active">🏠<span>Home</span></span>
+                            <span class="m-nav-btn">📍<span>Map</span></span>
+                            <span class="m-nav-btn">⚙<span>Units</span></span>
+                            <span class="m-nav-btn">⚠<span>Alerts</span></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+    <!-- ========================================================== -->
+    <!-- VIEW B: FULLSCREEN SINGLE-SCREEN APP WORKSPACE            -->
+    <!-- ========================================================== -->
+    <div id="single-app-container" class="single-app-wrapper" style="display: none;">
+        
+        <!-- FULL INTERACTIVE SIDEBAR -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🌿</div>
+                    <div class="logo-text">
+                        <h1>BIOAIR</h1>
+                        <p>Cleaner Air. Greener Tomorrow.</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" data-target="dashboard" class="active"><span class="icon">🏠</span> Dashboard <span class="nav-arrow">›</span></a></li>
+                    <li><a href="#" data-target="live-data"><span class="icon">✦</span> Live Data</a></li>
+                    <li><a href="#" data-target="map"><span class="icon">📍</span> Map</a></li>
+                    <li><a href="#" data-target="analytics"><span class="icon">📊</span> Analytics</a></li>
+                    <li><a href="#" data-target="unit-details"><span class="icon">⚙</span> Units</a></li>
+                    <li><a href="#" data-target="alerts"><span class="icon">⚠</span> Alerts <span class="alert-chip">1</span></a></li>
+                    <li><a href="#" data-target="settings"><span class="icon">⚙</span> Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="botanical-bg" style="background-image: url('assets/sidebar_moss.jpg');"></div>
+                <div class="footer-content">
+                    <p><strong>Biological filters</strong></p>
+                    <p><em>for a healthier planet.</em></p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- FULLSCREEN CONTENT AREA -->
+        <main class="app-main-content">
+            
+            <!-- FULL SCREEN 1: DASHBOARD -->
+            <section id="full-dashboard" class="full-screen active">
+                <header class="page-header">
+                    <div>
+                        <h2>Good Morning, Team 🌿</h2>
+                        <p class="subtitle">Here's how your biofilter network is performing today.</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="date-time">26 Sep 2025 | 10:42 AM</div>
+                        <div class="live-indicator"><span class="dot"></span> Live Data</div>
+                        <div class="user-profile"></div>
+                    </div>
+                </header>
+
+                <div class="kpi-grid">
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span class="icon-wrap cyan">☁️</span>
+                            <h3>Average AQI (City)</h3>
+                        </div>
+                        <div class="kpi-value">168</div>
+                        <div class="kpi-indicator critical">
+                            <span>▲ 12%</span> <span class="kpi-text">(vs. yesterday)</span>
+                        </div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span class="icon-wrap green">🌿</span>
+                            <h3>After Filtration (Avg.)</h3>
+                        </div>
+                        <div class="kpi-value">112</div>
+                        <div class="kpi-indicator healthy">
+                            <span>▼ 34%</span> <span class="kpi-text">(improvement)</span>
+                        </div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span class="icon-wrap amber">🏢</span>
+                            <h3>Active Biofilter Units</h3>
+                        </div>
+                        <div class="kpi-value">5 <span class="dim">/ 6</span></div>
+                        <div class="kpi-indicator warning-text">
+                            <span>1 unit needs attention</span>
+                        </div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span class="icon-wrap emerald">🍃</span>
+                            <h3>Total CO₂ Absorbed (Est.)</h3>
+                        </div>
+                        <div class="kpi-value">18.6 <span class="unit">kg</span></div>
+                        <div class="kpi-indicator normal-text">
+                            <span>(today)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="left-col">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Air Quality Comparison</h3>
+                                <div class="legend">
+                                    <span><span class="legend-dot red"></span> Before Filtration</span>
+                                    <span><span class="legend-dot green"></span> After Filtration</span>
+                                </div>
+                            </div>
+                            <div class="chart-container-lg">
+                                <canvas id="chart-full-aqi"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-col">
+                        <div class="card health-card">
+                            <h3>Biofilter Health</h3>
+                            <div class="health-ring-container">
+                                <div class="health-ring">
+                                    <div class="health-ring-inner">
+                                        <span class="icon-large">🌿</span>
+                                        <span class="status-text">Healthy</span>
+                                    </div>
+                                </div>
+                                <div class="health-stats">
+                                    <div class="stat-item"><span class="stat-icon">🌿</span> Moss Condition — <strong class="text-green">Healthy</strong></div>
+                                    <div class="stat-item"><span class="stat-icon">♨</span> Water Level — <strong>68%</strong></div>
+                                    <div class="stat-item"><span class="stat-icon">💧</span> Humidity — <strong>72%</strong></div>
+                                    <div class="stat-item"><span class="stat-icon">🌡</span> Temperature — <strong>26.4°C</strong></div>
+                                    <div class="stat-item"><span class="stat-icon">◉</span> Algae Status — <strong class="text-green">Active</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card comparison-card">
+                            <h3>Before vs After</h3>
+                            <div class="gauges">
+                                <div class="gauge-col">
+                                    <div class="gauge gauge-red">
+                                        <span class="gauge-val">184</span>
+                                    </div>
+                                    <p>AQI<br>Before</p>
+                                </div>
+                                <div class="gauge-col">
+                                    <div class="gauge gauge-green">
+                                        <span class="gauge-val">121</span>
+                                    </div>
+                                    <p>AQI<br>After</p>
+                                </div>
+                            </div>
+                            <div class="improvement-pill">
+                                <strong>34.2%</strong> Improvement in Air Quality
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FULL SCREEN 2: DEPLOYMENT MAP -->
+            <section id="full-map" class="full-screen">
+                <header class="page-header">
+                    <h2>Deployment Map</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search location...">
+                    </div>
+                </header>
+                <div class="map-layout">
+                    <div class="map-container">
+                        <div class="map-interactive-view" style="background-image: url('assets/bengaluru_dark_map.jpg');">
+                            <div class="map-city-tag">Bengaluru Network</div>
+                            <div class="map-pin healthy" style="top: 25%; left: 42%;" title="HSR Layout"></div>
+                            <div class="map-pin healthy" style="top: 38%; left: 52%;" title="Indiranagar"></div>
+                            <div class="map-pin warning selected" style="top: 36%; left: 34%;" title="Hebbal">
+                                <div class="map-popup">
+                                    <h4>Unit 03</h4>
+                                    <p class="loc">Hebbal</p>
+                                    <div class="popup-stats">
+                                        <span>AQI: <strong>178</strong></span>
+                                    </div>
+                                    <p class="status-msg text-warning">Needs watering soon</p>
+                                </div>
+                            </div>
+                            <div class="map-pin healthy" style="top: 52%; left: 75%;" title="Marathahalli"></div>
+                            <div class="map-pin healthy" style="top: 72%; left: 60%;" title="Electronic City"></div>
+                            <div class="map-pin warning" style="top: 65%; left: 38%;" title="JP Nagar"></div>
+                        </div>
+                    </div>
+                    <div class="map-sidebar">
+                        <h3>Biofilter Units</h3>
+                        <div class="unit-list">
+                            <div class="unit-card">
+                                <div class="unit-info">
+                                    <h4>Unit 01 — HSR Layout</h4>
+                                    <span>AQI 112</span>
+                                </div>
+                                <div class="status-dot green"></div>
+                            </div>
+                            <div class="unit-card">
+                                <div class="unit-info">
+                                    <h4>Unit 02 — Indiranagar</h4>
+                                    <span>AQI 128</span>
+                                </div>
+                                <div class="status-dot green"></div>
+                            </div>
+                            <div class="unit-card active" onclick="openScreen('unit-details')">
+                                <div class="unit-info">
+                                    <h4>Unit 03 — Hebbal</h4>
+                                    <span class="text-amber">AQI 178 · Needs misting</span>
+                                </div>
+                                <div class="status-dot yellow"></div>
+                            </div>
+                            <div class="unit-card">
+                                <div class="unit-info">
+                                    <h4>Unit 04 — Marathahalli</h4>
+                                    <span>AQI 104</span>
+                                </div>
+                                <div class="status-dot green"></div>
+                            </div>
+                            <div class="unit-card">
+                                <div class="unit-info">
+                                    <h4>Unit 05 — Electronic City</h4>
+                                    <span>AQI 101</span>
+                                </div>
+                                <div class="status-dot green"></div>
+                            </div>
+                            <div class="unit-card">
+                                <div class="unit-info">
+                                    <h4>Unit 06 — JP Nagar</h4>
+                                    <span>AQI 156</span>
+                                </div>
+                                <div class="status-dot yellow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FULL SCREEN 3: UNIT DETAILS -->
+            <section id="full-unit-details" class="full-screen">
+                <header class="page-header">
+                    <h2>Unit 03 — Hebbal</h2>
+                    <div class="badge warning-badge">🟡 Attention</div>
+                </header>
+                
+                <div class="tabs">
+                    <button class="tab active">Overview</button>
+                    <button class="tab">Sensor Data</button>
+                    <button class="tab">Moss & Algae</button>
+                    <button class="tab">History</button>
+                </div>
+
+                <div class="unit-layout">
+                    <div class="unit-image card">
+                        <img src="assets/vertical_biofilter.jpg" alt="Biofilter Installation">
+                    </div>
+                    
+                    <div class="unit-stats">
+                        <h3>Live Sensor Readings</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-box">
+                                <span class="label">AQI Before</span>
+                                <span class="val text-red">178</span>
+                            </div>
+                            <div class="metric-box">
+                                <span class="label">AQI After</span>
+                                <span class="val text-green">124</span>
+                            </div>
+                            <div class="metric-box">
+                                <span class="label">Temperature</span>
+                                <span class="val">26.8°C</span>
+                            </div>
+                            <div class="metric-box">
+                                <span class="label">Humidity</span>
+                                <span class="val">68%</span>
+                            </div>
+                            <div class="metric-box warning-border">
+                                <span class="label">Water Level</span>
+                                <span class="val text-warning">52%</span>
+                            </div>
+                        </div>
+
+                        <h3 class="mt-4">Moss & Algae Status</h3>
+                        <div class="status-row">
+                            <span class="icon">🌿</span> <strong>Healthy</strong>
+                            <span class="progress-text">Progress: 78%</span>
+                        </div>
+
+                        <h3 class="mt-4">Recommended Action</h3>
+                        <div class="action-card warning-bg">
+                            <div class="icon">💡</div>
+                            <div>
+                                <p><strong>Water level is below optimal range.</strong></p>
+                                <p>Consider misting within 4 hours.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FULL SCREEN 4: ANALYTICS -->
+            <section id="full-analytics" class="full-screen">
+                <header class="page-header">
+                    <h2>Analytics</h2>
+                    <div class="time-filters">
+                        <button class="active">7D</button>
+                        <button>30D</button>
+                        <button>3M</button>
+                        <button>1Y</button>
+                    </div>
+                </header>
+                
+                <div class="analytics-grid">
+                    <div class="card a-card">
+                        <h3>AQI Reduction</h3>
+                        <div class="val text-green">34.2%</div>
+                        <p>average improvement</p>
+                        <div class="mini-chart"><canvas id="chart-full-sparkline-aqi"></canvas></div>
+                    </div>
+                    <div class="card a-card">
+                        <h3>Pollutants Captured</h3>
+                        <div class="val text-cyan">18.6 kg</div>
+                        <p>CO₂ equivalent</p>
+                        <div class="mini-chart"><canvas id="chart-full-sparkline-pollutants"></canvas></div>
+                    </div>
+                    <div class="card a-card">
+                        <h3>Unit Performance</h3>
+                        <div class="val text-green">83%</div>
+                        <p>Healthy: 5 | Mod: 1 | Attn: 0</p>
+                        <div class="mini-chart donut-container"><canvas id="chart-full-donut"></canvas></div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid mt-4">
+                    <div class="left-col">
+                        <div class="card">
+                            <h3>Filter Efficiency Over Time</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-full-efficiency"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-col">
+                        <div class="card">
+                            <h3>Pollutant Reduction</h3>
+                            <div class="reduction-bars">
+                                <div class="r-bar">
+                                    <div class="r-label">PM2.5</div>
+                                    <div class="r-track"><div class="r-fill" style="width: 58%"></div></div>
+                                    <div class="r-val">58%</div>
+                                </div>
+                                <div class="r-bar">
+                                    <div class="r-label">PM10</div>
+                                    <div class="r-track"><div class="r-fill" style="width: 52%"></div></div>
+                                    <div class="r-val">52%</div>
+                                </div>
+                                <div class="r-bar">
+                                    <div class="r-label">NO₂</div>
+                                    <div class="r-track"><div class="r-fill" style="width: 41%"></div></div>
+                                    <div class="r-val">41%</div>
+                                </div>
+                                <div class="r-bar">
+                                    <div class="r-label">SO₂</div>
+                                    <div class="r-track"><div class="r-fill" style="width: 37%"></div></div>
+                                    <div class="r-val">37%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FULL SCREEN 5: ALERTS -->
+            <section id="full-alerts" class="full-screen">
+                <header class="page-header">
+                    <h2>Alerts</h2>
+                    <a href="#" class="mark-read">Mark all as read</a>
+                </header>
+                
+                <div class="alert-list">
+                    <div class="alert-item card warning">
+                        <div class="icon-col">🟡</div>
+                        <div class="content-col">
+                            <h4>Unit 03 — Hebbal</h4>
+                            <p>Water level is low (52%)</p>
+                        </div>
+                        <div class="time-col">26 Sep 2025 · 10:42 AM</div>
+                    </div>
+                    <div class="alert-item card warning">
+                        <div class="icon-col">🟡</div>
+                        <div class="content-col">
+                            <h4>Unit 06 — JP Nagar</h4>
+                            <p>Humidity approaching upper optimal range (85%)</p>
+                        </div>
+                        <div class="time-col">26 Sep 2025 · 08:45 AM</div>
+                    </div>
+                    <div class="alert-item card critical">
+                        <div class="icon-col">🔴</div>
+                        <div class="content-col">
+                            <h4>Unit 05 — Electronic City</h4>
+                            <p>AQI increase detected (from 98 to 142)</p>
+                        </div>
+                        <div class="time-col">25 Sep 2025 · 02:20 PM</div>
+                    </div>
+                    <div class="alert-item card normal">
+                        <div class="icon-col">🟢</div>
+                        <div class="content-col">
+                            <h4>Unit 01 — HSR Layout</h4>
+                            <p>All parameters normal</p>
+                        </div>
+                        <div class="time-col">25 Sep 2025 · 11:37 AM</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- FULL SCREEN 6: LIVE DATA -->
+            <section id="full-live-data" class="full-screen">
+                <header class="page-header">
+                    <h2>Live Sensor Data</h2>
+                    <div class="live-indicator pulsing"><span class="dot"></span> LIVE <span class="update-text ml-2">Last updated: just now</span></div>
+                </header>
+                
+                <div class="live-grid">
+                    <div class="card chart-card wide-card">
+                        <h3>Real-time AQI Stream</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-full-live"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card metrics-card">
+                        <h3>Current Readings (Unit 03)</h3>
+                        <ul class="live-metrics-list">
+                            <li><span>AQI Before</span> <strong class="text-red live-val-1">178</strong></li>
+                            <li><span>AQI After</span> <strong class="text-green live-val-2">124</strong></li>
+                            <li><span>Temperature</span> <strong>26.8°C</strong></li>
+                            <li><span>Humidity</span> <strong>68%</strong></li>
+                            <li><span>Water Level</span> <strong class="text-warning">52%</strong></li>
+                            <li><span>Moss Health</span> <strong class="text-green">Good</strong></li>
+                            <li><span>Algae Status</span> <strong class="text-green">Active</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FULL SCREEN 7: SETTINGS -->
+            <section id="full-settings" class="full-screen">
+                <header class="page-header">
+                    <h2>Settings</h2>
+                </header>
+                <div class="settings-grid">
+                    <div class="card">
+                        <h3>Biofilter Thresholds</h3>
+                        <div class="form-group">
+                            <label>AQI Alert Threshold</label>
+                            <input type="number" value="150" class="input-dark">
+                        </div>
+                        <div class="form-group">
+                            <label>Humidity Range (%)</label>
+                            <div class="range-inputs">
+                                <input type="number" value="60" class="input-dark"> - 
+                                <input type="number" value="80" class="input-dark">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Temperature Range (°C)</label>
+                            <div class="range-inputs">
+                                <input type="number" value="20" class="input-dark"> - 
+                                <input type="number" value="30" class="input-dark">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Water Level Alert (%)</label>
+                            <input type="number" value="30" class="input-dark">
+                        </div>
+                        <button class="btn-primary mt-2">Save Changes</button>
+                    </div>
+                    <div class="card">
+                        <h3>Device Status</h3>
+                        <div class="device-header">
+                            <h4>BIOAIR Unit 03</h4>
+                            <span class="status-badge connected">Connected 🟢</span>
+                        </div>
+                        <div class="sensor-list mt-4">
+                            <div class="sensor-item">
+                                <span>MQ Sensor</span>
+                                <span class="text-green">— Connected</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span>DHT11</span>
+                                <span class="text-green">— Connected</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span>Water Sensor</span>
+                                <span class="text-green">— Connected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
